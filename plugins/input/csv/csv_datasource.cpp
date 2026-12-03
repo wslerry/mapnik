@@ -343,7 +343,7 @@ std::optional<mapnik::datasource_geometry_t> csv_datasource::get_geometry_type()
     if (inline_string_.empty())
     {
 #if defined(_WIN32)
-        std::ifstream in(mapnik::utf8_to_utf16(filename_), std::ios_base::in | std::ios_base::binary);
+        std::ifstream in(mapnik::utf8_to_utf16_path(filename_), std::ios_base::in | std::ios_base::binary);
 #else
         std::ifstream in(filename_.c_str(), std::ios_base::in | std::ios_base::binary);
 #endif

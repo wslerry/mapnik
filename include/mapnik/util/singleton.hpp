@@ -70,7 +70,7 @@ class MAPNIK_DECL CreateStatic
     static void destroy(T volatile* obj) { obj->~T(); }
 };
 
-#ifdef __GNUC__
+#if defined(__GNUC__) && !defined(_WIN32)
 template<typename T, template<typename U> class CreatePolicy = CreateStatic>
 class MAPNIK_DECL singleton
 {

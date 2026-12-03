@@ -14,7 +14,7 @@ mapped_memory_file::mapped_memory_file(std::string const& file_name)
 #if defined(MAPNIK_MEMORY_MAPPED_FILE)
       file_()
 #elif defined(_WIN32)
-      file_(mapnik::utf8_to_utf16(file_name), std::ios::in | std::ios::binary)
+      file_(mapnik::utf8_to_utf16_path(file_name), std::ios::in | std::ios::binary)
 #else
       file_(file_name.c_str(), std::ios::in | std::ios::binary)
 #endif
