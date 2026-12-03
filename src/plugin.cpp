@@ -28,6 +28,7 @@
 #ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
+#include <mapnik/util/utf_conv_win.hpp>
 #define handle  HMODULE
 #define dlsym   GetProcAddress
 #define dlclose FreeLibrary
@@ -89,7 +90,8 @@ PluginInfo::PluginInfo(std::string const& filename, std::string const& symbol_na
 {
     assert(module_ != nullptr);
 #if defined(_WIN32)
-    module_->dl = LoadLibraryA(filename.c_str());
+    // Wide API: filename is UTF-8, the ANSI API breaks on non-ASCII paths.
+    module_->dl = LoadLibraryW(mapnik::utf8_to_utf16(filename).c_str());
 #elif defined(MAPNIK_HAS_DLCFN)
     module_->dl = dlopen(filename.c_str(), RTLD_LAZY);
 #else
