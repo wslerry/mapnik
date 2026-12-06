@@ -26,6 +26,7 @@
 // mapnik
 #include <mapnik/util/singleton.hpp>
 #include <mapnik/config.hpp>
+#include <mapnik/warning.hpp>
 #include <mapnik/util/noncopyable.hpp>
 
 #include <unordered_map>
@@ -59,6 +60,13 @@ class MAPNIK_DECL marker_cache : public singleton<marker_cache, CreateUsingNew>,
     void clear();
 };
 
+// Export the singleton like freetype_engine does: without it a Windows client
+// that calls marker_cache::instance() gets its own copy, and clear() never
+// reaches the cache libmapnik renders from.
+MAPNIK_DISABLE_WARNING_PUSH
+MAPNIK_DISABLE_WARNING_ATTRIBUTES
+extern template class MAPNIK_DECL singleton<marker_cache, CreateUsingNew>;
+MAPNIK_DISABLE_WARNING_POP
 } // namespace mapnik
 
 #endif // MAPNIK_MARKER_CACHE_HPP

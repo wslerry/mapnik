@@ -49,6 +49,11 @@ MAPNIK_DISABLE_WARNING_POP
 
 namespace mapnik {
 
+MAPNIK_DISABLE_WARNING_PUSH
+MAPNIK_DISABLE_WARNING_ATTRIBUTES
+template class MAPNIK_DECL singleton<marker_cache, CreateUsingNew>;
+MAPNIK_DISABLE_WARNING_POP
+
 marker_cache::marker_cache()
     : known_svg_prefix_("shape://"),
       known_image_prefix_("image://")
